@@ -1,0 +1,116 @@
+$font: monospace;
+$cell-size: 96px;
+$gap: 6px;
+$radius: 8px;
+
+$color-bg: #fff;
+$color-cell-bg: #f5f5f5;
+$color-cell-border: #ddd;
+$color-cell-hover: #fff;
+$color-cell-hover-border: #aaa;
+$color-x: #185FA5;
+$color-o: #993C1D;
+$color-win-bg: #dbeafe;
+$color-win-border: #93c5fd;
+$color-status: #666;
+$color-log: #888;
+$color-btn-border: #ccc;
+$color-btn-hover: #f5f5f5;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: $color-bg;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+#status {
+  font-size: 16px;
+  color: $color-status;
+  min-height: 24px;
+}
+
+#board {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+
+  .row {
+    display: flex;
+    gap: $gap;
+  }
+
+  .cell {
+    width: $cell-size;
+    height: $cell-size;
+    background: $color-cell-bg;
+    border: 1px solid $color-cell-border;
+    border-radius: $radius;
+    font-size: 36px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.12s;
+    user-select: none;
+
+    &:hover:not(.taken) {
+      background: $color-cell-hover;
+      border-color: $color-cell-hover-border;
+    }
+
+    &.taken { cursor: default; }
+    &.x     { color: $color-x; }
+    &.o     { color: $color-o; }
+
+    &.win {
+      background: $color-win-bg;
+      border-color: $color-win-border;
+    }
+  }
+}
+
+#restart {
+  padding: 8px 24px;
+  font-size: 14px;
+  font-family: $font;
+  background: transparent;
+  border: 1px solid $color-btn-border;
+  border-radius: $radius;
+  cursor: pointer;
+  transition: background 0.12s;
+
+  &:hover { background: $color-btn-hover; }
+}
+
+#board-log {
+  font-size: 13px;
+  color: $color-log;
+  line-height: 1.8;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  letter-spacing: 0.1em;
+  white-space: pre;
+  min-height: 60px;
+}
